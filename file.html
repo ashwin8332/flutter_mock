@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>College Website</title>
+
+
+<!-- CSS -->
+<style>
+body {
+margin: 0;
+font-family: Arial;
+}
+
+
+/* HEADER */ header {
+background: #2c3e50; color: white;
+padding: 10px; display: flex;
+align-items: center;
+}
+
+
+.logo {
+height: 50px; margin-right: 15px;
+}
+
+
+/* NAVBAR */ nav {
+background: #34495e;
+}
+
+nav ul {
+list-style: none; margin: 0; padding: 10px; display: flex;
+}
+
+
+nav ul li {
+margin-right: 20px;
+}
+
+
+nav ul li a { color: white;
+text-decoration: none; cursor: pointer;
+}
+
+
+/* MAIN LAYOUT */
+.container { display: flex; padding: 20px;
+}
+
+
+/* ANNOUNCEMENTS */
+.announcements { width: 30%; background: #ecf0f1; padding: 15px;
+}
+
+
+/* CONTENT */
+
+.content { width: 70%;
+padding: 15px;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) { nav ul {
+flex-direction: column;
+}
+
+
+.container {
+flex-direction: column;
+}
+
+
+.announcements,
+.content { width: 100%;
+}
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+<header>
+<img src="https://via.placeholder.com/50" class="logo">
+<h1>ABC College of Engineering</h1>
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+<ul>
+<li><a onclick="changeContent('about')">About Us</a></li>
+<li><a onclick="changeContent('academics')">Academics</a></li>
+<li><a onclick="changeContent('library')">Library</a></li>
+<li><a onclick="changeContent('placements')">Placements</a></li>
+<li><a onclick="changeContent('admissions')">Admissions</a></li>
+</ul>
+</nav>
+
+
+<!-- MAIN SECTION -->
+<div class="container">
+
+
+<!-- ANNOUNCEMENTS -->
+<div class="announcements">
+<h2>Announcements</h2>
+<ul>
+<li>Admissions open for 2026</li>
+<li>Placement drive next week</li>
+<li>Library timings updated</li>
+</ul>
+</div>
+
+
+<!-- CONTENT -->
+<div class="content" id="contentArea">
+<h2>Welcome</h2>
+<p>This is the home page of the college website.</p>
+</div>
+
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+function changeContent(section) {
+let content = document.getElementById("contentArea");
+
+
+if (section === "about") {
+content.innerHTML = "<h2>About Us</h2><p>Our college is known for excellence in education.</p>";
+}
+else if (section === "academics") {
+content.innerHTML = "<h2>Academics</h2><p>We offer engineering, science, and management courses.</p>";
+}
+else if (section === "library") {
+content.innerHTML = "<h2>Library</h2><p>Our library has thousands of books and digital resources.</p>";
+}
+else if (section === "placements") {
+content.innerHTML = "<h2>Placements</h2><p>Top companies visit our campus every year.</p>";
+}
+else if (section === "admissions") {
+content.innerHTML = "<h2>Admissions</h2><p>Apply online through our official portal.</p>";
+}
+}
+</script>
+
+
+</body>
+</html>
+
+
